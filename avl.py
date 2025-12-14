@@ -1,5 +1,5 @@
 from __future__ import annotations
-from typing import Any
+from typing import Any, Iterable
 import random
 
 
@@ -86,13 +86,17 @@ def insert(root: AVLNode | None, key: Any) -> AVLNode:
     return root
 
 
-if __name__ == "__main__":
-    data = list(range(1, 15))
-    random.seed(42)
-    random.shuffle(data)
-
+def convert_to_tree(data: Iterable[int]) -> AVLNode | None:
     root = None
     for i in data:
         root = insert(root, i)
 
+    return root
+
+
+if __name__ == "__main__":
+    data = list(range(1, 15))
+    random.seed(42)
+    random.shuffle(data)
+    root = convert_to_tree(data)
     print(root)
